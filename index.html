@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>清风空调维保服务</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #61707f;
+      --line: #dde7ee;
+      --panel: #ffffff;
+      --mist: #f4fafb;
+      --blue: #1479b8;
+      --teal: #15a187;
+      --lime: #d5f052;
+      --amber: #f5a524;
+      --danger: #dc5a43;
+      --shadow: 0 22px 55px rgba(23, 33, 43, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--ink);
+      background: #fbfdfe;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: #e9f5f7;
+      font-size: 14px;
+    }
+
+    .topbar-inner,
+    .nav,
+    .section-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .topbar strong {
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(221, 231, 238, 0.82);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+      font-weight: 800;
+      font-size: 21px;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: white;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      box-shadow: 0 10px 24px rgba(20, 121, 184, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: #40515f;
+      font-size: 15px;
+    }
+
+    .nav-cta,
+    .btn-primary,
+    .btn-ghost {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      padding: 0 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta,
+    .btn-primary {
+      color: white;
+      background: var(--blue);
+      box-shadow: 0 12px 26px rgba(20, 121, 184, 0.24);
+    }
+
+    .btn-ghost {
+      color: var(--ink);
+      background: white;
+      border-color: var(--line);
+    }
+
+    .nav-cta:hover,
+    .btn-primary:hover,
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: stretch;
+      background:
+        linear-gradient(90deg, rgba(8, 25, 38, 0.94) 0%, rgba(12, 52, 69, 0.82) 44%, rgba(12, 52, 69, 0.34) 100%),
+        url("assets/site-background.jpg") center 54% / cover;
+      color: white;
+    }
+
+    .hero-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      align-items: center;
+      gap: 64px;
+      padding: 64px 0 74px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #eaff8a;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      max-width: 740px;
+      margin: 0;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: #d9edf1;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero .btn-primary {
+      background: var(--lime);
+      color: #122027;
+      box-shadow: 0 12px 30px rgba(213, 240, 82, 0.22);
+    }
+
+    .hero .btn-ghost {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 44px;
+      max-width: 680px;
+    }
+
+    .metric {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--lime);
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: #d9edf1;
+      font-size: 13px;
+    }
+
+    .quick-book {
+      align-self: center;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .quick-book h2 {
+      margin: 0 0 8px;
+      font-size: 23px;
+      letter-spacing: 0;
+    }
+
+    .quick-book p {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 90px;
+      padding-top: 12px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(20, 121, 184, 0.12);
+    }
+
+    .full-btn {
+      width: 100%;
+      border: 0;
+      margin-top: 4px;
+    }
+
+    section {
+      padding: 84px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .services {
+      background: var(--mist);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 260px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(23, 33, 43, 0.06);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      background: #e8f7f4;
+      color: var(--teal);
+    }
+
+    .card:nth-child(2) .icon {
+      background: #e8f2fb;
+      color: var(--blue);
+    }
+
+    .card:nth-child(3) .icon {
+      background: #fff4dc;
+      color: var(--amber);
+    }
+
+    .card:nth-child(4) .icon {
+      background: #fdece8;
+      color: var(--danger);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .card p,
+    .step p,
+    .price-card p,
+    .case-copy p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .process-wrap {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .process-photo {
+      min-height: 520px;
+      border-radius: 8px;
+      background:
+        linear-gradient(180deg, rgba(20, 121, 184, 0.04), rgba(21, 161, 135, 0.08)),
+        url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80") center / cover;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-note {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .photo-note strong {
+      font-size: 24px;
+      color: var(--blue);
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .step-num {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: white;
+      background: var(--teal);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 5px;
+      font-size: 18px;
+    }
+
+    .pricing {
+      background: #f7f9fb;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .price-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 26px;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border-color: rgba(20, 121, 184, 0.44);
+      box-shadow: var(--shadow);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      color: #0d5f50;
+      background: #dbf6ef;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .price-card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .price {
+      display: flex;
+      align-items: end;
+      gap: 5px;
+      margin: 18px 0;
+      color: var(--ink);
+    }
+
+    .price strong {
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .price span {
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      margin: 20px 0 0;
+      list-style: none;
+      color: #40515f;
+    }
+
+    .list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 8px;
+      align-items: start;
+    }
+
+    .list li::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: inset 0 0 0 5px #f9ffe4;
+    }
+
+    .case {
+      background: white;
+    }
+
+    .case-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .case-copy h2 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.16;
+    }
+
+    .case-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .case-stat {
+      min-height: 150px;
+      border-radius: 8px;
+      padding: 22px;
+      background: var(--mist);
+      border: 1px solid var(--line);
+    }
+
+    .case-stat strong {
+      display: block;
+      color: var(--blue);
+      font-size: 36px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .booking {
+      background:
+        linear-gradient(90deg, rgba(23, 33, 43, 0.96), rgba(13, 77, 87, 0.9)),
+        url("https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=1600&q=80") center / cover;
+      color: white;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .booking h2 {
+      margin: 0 0 18px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.16;
+    }
+
+    .booking p {
+      color: #d9edf1;
+      margin: 0;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #edf8fb;
+    }
+
+    .booking-form {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-form .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    footer {
+      padding: 30px 0;
+      color: #7b8995;
+      background: #101820;
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 960px) {
+      .topbar-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .topbar-inner span:last-child,
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner,
+      .process-wrap,
+      .case-layout,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .quick-book {
+        max-width: 520px;
+      }
+
+      .service-grid,
+      .price-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner,
+      .nav,
+      .section-inner,
+      .hero-inner,
+      .footer-inner {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .nav {
+        height: 68px;
+      }
+
+      .brand {
+        min-width: 0;
+        font-size: 18px;
+      }
+
+      .nav-cta {
+        padding: 0 12px;
+      }
+
+      .hero-inner {
+        padding: 48px 0 56px;
+      }
+
+      .metrics,
+      .service-grid,
+      .price-grid,
+      .case-board,
+      .booking-form .two {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 12px;
+      }
+
+      .process-photo {
+        min-height: 380px;
+      }
+
+      .photo-note {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>24小时响应：<strong>400-888-6188</strong></span>
+      <span>覆盖家用、商用、中央空调清洗维保与故障检修</span>
+    </div>
+  </div>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7c4 2 10 2 14 0"/><path d="M5 17c4-2 10-2 14 0"/><path d="M4 12h16"/></svg>
+        </span>
+        清风空调维保
+      </a>
+      <div class="nav-links">
+        <a href="#services">服务项目</a>
+        <a href="#process">维保流程</a>
+        <a href="#pricing">套餐报价</a>
+        <a href="#booking">预约上门</a>
+      </div>
+      <a class="nav-cta" href="#booking">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.11 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.59 2.61a2 2 0 0 1-.45 2.11L8 9.69a16 16 0 0 0 6.31 6.31l1.25-1.25a2 2 0 0 1 2.11-.45c.84.27 1.71.47 2.61.59A2 2 0 0 1 22 16.92z"/></svg>
+        立即预约
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7h7l-5.6 4.3 2.2 7L12 16l-6.6 4.3 2.2-7L2 9h7z"/></svg>
+            企业与家庭空调维保一站式服务
+          </div>
+          <h1>空调清洗、检修、保养，上门更快更省心</h1>
+          <p>针对制冷差、异味重、漏水、噪音、能耗高等问题，提供标准化检测、深度清洗、故障维修和年度维保方案。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#booking">预约师傅上门</a>
+            <a class="btn-ghost" href="#pricing">查看套餐报价</a>
+          </div>
+          <div class="metrics" aria-label="服务数据">
+            <div class="metric"><strong>30分钟</strong><span>客服快速回访</span></div>
+            <div class="metric"><strong>12项</strong><span>标准检测流程</span></div>
+            <div class="metric"><strong>180天</strong><span>核心维修质保</span></div>
+          </div>
+        </div>
+
+        <form class="quick-book" id="quickForm">
+          <h2>快速报修</h2>
+          <p>留下信息后，我们会根据区域与故障类型安排合适师傅。</p>
+          <div class="form-grid">
+            <input type="text" name="name" placeholder="联系人" aria-label="联系人" required />
+            <input type="tel" name="phone" placeholder="联系电话" aria-label="联系电话" required />
+            <select name="type" aria-label="服务类型" required>
+              <option value="">选择服务类型</option>
+              <option>空调清洗</option>
+              <option>故障检修</option>
+              <option>中央空调维保</option>
+              <option>企业年度保养</option>
+            </select>
+            <button class="btn-primary full-btn" type="submit">提交预约</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>常见维保项目</h2>
+          <p>从日常清洗到商用系统巡检，按空调类型和使用场景制定上门方案。</p>
+        </div>
+        <div class="service-grid">
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/><path d="M6 6c4 3 8 3 12 0"/><path d="M6 18c4-3 8-3 12 0"/></svg></div>
+            <h3>深度清洗消毒</h3>
+            <p>清洗滤网、蒸发器、风轮、出风口，减少积尘异味，改善送风质量。</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9L6.5 20.5a2.1 2.1 0 0 1-3-3l6.4-6.4a6 6 0 0 1 7.9-7.9z"/></svg></div>
+            <h3>故障排查维修</h3>
+            <p>处理不制冷、跳闸、漏水、噪音、报错代码、压缩机异常等问题。</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M5 18h14"/><path d="M9 10h6"/></svg></div>
+            <h3>中央空调巡检</h3>
+            <p>检查主机、水泵、管路、末端风盘、电控系统，形成维保记录。</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/><path d="m5 7-3 5 3 5"/><path d="m19 7 3 5-3 5"/></svg></div>
+            <h3>换季保养托管</h3>
+            <p>夏季启用前、冬季停机后进行检测保养，降低旺季突发故障率。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-inner process-wrap">
+        <div class="process-photo">
+          <div class="photo-note">
+            <div>
+              <strong>标准化上门</strong>
+              <div>工具、耗材、检测表单同步到位</div>
+            </div>
+            <a class="btn-primary" href="#booking">预约</a>
+          </div>
+        </div>
+        <div>
+          <div class="section-head">
+            <div>
+              <h2>上门流程清楚，费用提前确认</h2>
+              <p>每一步都可追踪，避免临时加价和处理不透明。</p>
+            </div>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step-num">01</div>
+              <div><h3>电话确认</h3><p>核对地址、机型、故障现象和期望上门时间。</p></div>
+            </article>
+            <article class="step">
+              <div class="step-num">02</div>
+              <div><h3>现场检测</h3><p>师傅到场后完成外观、电路、排水、制冷和运行状态检查。</p></div>
+            </article>
+            <article class="step">
+              <div class="step-num">03</div>
+              <div><h3>报价施工</h3><p>说明原因、方案和费用，确认后再清洗或维修。</p></div>
+            </article>
+            <article class="step">
+              <div class="step-num">04</div>
+              <div><h3>验收质保</h3><p>运行测试、现场清洁、提供维保建议与质保说明。</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>维保套餐参考</h2>
+          <p>最终费用以机型、楼层、故障程度和配件情况为准，施工前会明确报价。</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="tag">家庭常用</span>
+            <h3>挂机清洗</h3>
+            <p>适合卧室、客厅等家用分体空调。</p>
+            <div class="price"><strong>￥99</strong><span>/ 台起</span></div>
+            <ul class="list">
+              <li>滤网与外壳清洗</li>
+              <li>蒸发器除尘除味</li>
+              <li>出风口擦拭消毒</li>
+            </ul>
+          </article>
+          <article class="price-card featured">
+            <span class="tag">推荐套餐</span>
+            <h3>深度维保</h3>
+            <p>适合使用频繁、制冷变差或有异味的空调。</p>
+            <div class="price"><strong>￥168</strong><span>/ 台起</span></div>
+            <ul class="list">
+              <li>风轮、蒸发器深度清洁</li>
+              <li>排水、温控、运行检测</li>
+              <li>基础故障诊断建议</li>
+            </ul>
+          </article>
+          <article class="price-card">
+            <span class="tag">企业商用</span>
+            <h3>年度托管</h3>
+            <p>适合办公室、门店、机房和园区多台设备。</p>
+            <div class="price"><strong>面议</strong><span>/ 年</span></div>
+            <ul class="list">
+              <li>定期巡检与保养记录</li>
+              <li>旺季优先响应</li>
+              <li>按设备清单定制报价</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="case">
+      <div class="section-inner case-layout">
+        <div class="case-copy">
+          <h2>适合家庭、门店、写字楼和厂区设备</h2>
+          <p>维保重点不只是“洗干净”，还要让空调稳定运行、减少能耗和突发停机。我们会根据设备数量、使用强度和场地环境给出保养周期建议。</p>
+        </div>
+        <div class="case-board">
+          <div class="case-stat"><strong>1-2次</strong><span>家用空调建议每年清洗频次</span></div>
+          <div class="case-stat"><strong>4小时</strong><span>企业紧急工单最快响应</span></div>
+          <div class="case-stat"><strong>12项</strong><span>中央空调巡检记录内容</span></div>
+          <div class="case-stat"><strong>专人</strong><span>企业客户维保档案跟进</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="section-inner booking-grid">
+        <div>
+          <h2>现在预约，让空调恢复清爽稳定</h2>
+          <p>填写需求后客服会尽快联系你确认时间。也可以直接拨打服务热线，适合漏水、跳闸、不制冷等紧急情况。</p>
+          <div class="contact-list">
+            <div class="contact-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.11 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.12.9.32 1.77.59 2.61a2 2 0 0 1-.45 2.11L8 9.69a16 16 0 0 0 6.31 6.31l1.25-1.25a2 2 0 0 1 2.11-.45c.84.27 1.71.47 2.61.59A2 2 0 0 1 22 16.92z"/></svg>400-888-6188</div>
+            <div class="contact-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>同城上门，按区域就近派单</div>
+            <div class="contact-item"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>工作日、周末均可预约</div>
+          </div>
+        </div>
+        <form class="booking-form" id="bookingForm">
+          <div class="two">
+            <input type="text" name="name" placeholder="姓名" aria-label="姓名" required />
+            <input type="tel" name="phone" placeholder="电话" aria-label="电话" required />
+          </div>
+          <div class="two" style="margin-top:12px">
+            <select name="service" aria-label="服务项目" required>
+              <option value="">服务项目</option>
+              <option>家用空调清洗</option>
+              <option>空调故障维修</option>
+              <option>中央空调维保</option>
+              <option>企业年度托管</option>
+            </select>
+            <select name="time" aria-label="预约时间" required>
+              <option value="">预约时间</option>
+              <option>今天</option>
+              <option>明天</option>
+              <option>本周末</option>
+              <option>电话沟通</option>
+            </select>
+          </div>
+          <textarea name="message" placeholder="简单描述空调数量、故障现象或地址区域" aria-label="需求描述"></textarea>
+          <button class="btn-primary full-btn" type="submit">发送预约信息</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 清风空调维保服务</span>
+      <span>空调清洗 · 故障维修 · 中央空调维保 · 企业年度托管</span>
+    </div>
+  </footer>
+
+  <script>
+    const handleSubmit = (form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        alert("预约信息已收到，我们会尽快联系您确认上门时间。");
+        form.reset();
+      });
+    };
+
+    handleSubmit(document.querySelector("#quickForm"));
+    handleSubmit(document.querySelector("#bookingForm"));
+  </script>
+</body>
+</html>
